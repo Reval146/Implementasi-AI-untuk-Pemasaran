@@ -1,0 +1,107 @@
+{
+  "name": "My workflow 6",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Form Pendaftaran Kelas NFA",
+        "formDescription": "Silakan isi data diri Anda.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nama"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Kelas",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "AI For Business"
+                  },
+                  {
+                    "option": "Digital Marketing"
+                  },
+                  {
+                    "option": "Fullstack Web Developer"
+                  },
+                  {
+                    "option": "Codeless Data Science"
+                  },
+                  {
+                    "option": "Mobile App Developer"
+                  },
+                  {
+                    "option": "DevOps Engineer"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "98822833-c010-41a6-a590-b3fa312b4621",
+      "name": "On form submission",
+      "webhookId": "c1346675-59e0-4d6c-b711-b9301d6b6e32"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Konfirmasi Pendaftaran {{ $json.Kelas }}",
+        "message": "=<div style=\"background-color: #f4f7f6; padding: 40px 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\">\n  <div style=\"max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 6px solid #007bff;\">\n    \n    <div style=\"padding: 20px; text-align: center; background-color: #f8f9fa;\">\n      <h2 style=\"color: #333; margin: 0;\">Konfirmasi Pendaftaran</h2>\n      <p style=\"color: #007bff; font-weight: bold; margin: 5px 0 0 0;\">SIB Mandiri Batch #4 - NF Academy</p>\n    </div>\n\n    <div style=\"padding: 30px; color: #444; line-height: 1.6;\">\n      <p style=\"font-size: 16px;\">Halo <strong>{{ $json.Nama }}</strong>,</p>\n      \n      <p>Selamat! Data pendaftaran Anda telah berhasil kami terima. Kami sangat senang Anda memilih untuk berkembang bersama kami.</p>\n      \n      <div style=\"background-color: #e9ecef; padding: 15px; border-radius: 6px; margin: 20px 0;\">\n        <table style=\"width: 100%; border-collapse: collapse;\">\n          <tr>\n            <td style=\"padding: 5px 0; color: #666;\">Program Pilihan:</td>\n            <td style=\"padding: 5px 0; font-weight: bold; color: #333; text-align: right;\">{{ $json.Kelas }}</td>\n          </tr>\n          <tr>\n            <td style=\"padding: 5px 0; color: #666;\">Status:</td>\n            <td style=\"padding: 5px 0; font-weight: bold; color: #28a745; text-align: right;\">Terverifikasi Sistem</td>\n          </tr>\n        </table>\n      </div>\n\n      <p>Silakan tunggu informasi selanjutnya mengenai jadwal orientasi yang akan dikirimkan melalui email ini atau WhatsApp.</p>\n      \n      <div style=\"text-align: center; margin-top: 30px;\">\n        <a href=\"#\" style=\"background-color: #007bff; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;\">Cek Panduan Program</a>\n      </div>\n    </div>\n\n    <div style=\"padding: 20px; text-align: center; font-size: 12px; color: #999; border-top: 1px solid #eee;\">\n      <p style=\"margin: 0;\">© 2026 STT Terpadu Nurul Fikri. All rights reserved.</p>\n      <p style=\"margin: 5px 0 0 0;\">Jl. Lenteng Agung Raya No.20, Jakarta Selatan.</p>\n    </div>\n    \n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e6083ba1-7b56-49e8-a16a-ca3d601b834f",
+      "name": "Send a message",
+      "webhookId": "ab21bf61-52d4-4dd9-bff3-7fc953ffec44",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LPlyiVsZi91uVHum",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c5e30f82-500a-4e0e-af28-37dd66e2413d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f045ba6db209a7fbe52bca62796be847c82e1838f5803d1b76d40f5d083c9ed8"
+  },
+  "id": "YDyD3ALFAkBI7uTo",
+  "tags": []
+}
